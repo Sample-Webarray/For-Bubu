@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>For Bubu❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        /* ─── RESET & ROOT ─── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #070714;
+            color: #f5f0eb;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ─── ROOT VARIABLES ─── */
+        :root {
+            --bg-deep: #070714;
+            --bg-midnight: #0c0c24;
+            --bg-navy: #0e0f2e;
+            --accent-rose: #d4919e;
+            --accent-rose-soft: #e8b4bf;
+            --accent-lavender: #b8a9d4;
+            --accent-lavender-soft: #cfc4e8;
+            --text-warm: #f5f0eb;
+            --text-soft: #d4cfc8;
+            --text-muted: #a09b94;
+            --glow-pink: rgba(212, 145, 158, 0.45);
+            --glow-pink-strong: rgba(212, 145, 158, 0.7);
+            --glow-lavender: rgba(184, 169, 212, 0.35);
+            --card-glass: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-glass-hover: rgba(255, 255, 255, 0.07);
+            --shadow-glow: 0 0 40px rgba(212, 145, 158, 0.2), 0 0 80px rgba(184, 169, 212, 0.1);
+            --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --safe-top: max(24px, env(safe-area-inset-top, 24px));
+            --safe-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+            --safe-side: 24px;
+            --btn-height: 52px;
+            --card-radius: 18px;
+            --transition-slow: 0.7s cubic-bezier(0.25, 0.1, 0.1, 1);
+            --transition-med: 0.45s cubic-bezier(0.25, 0.1, 0.1, 1);
+            --transition-fast: 0.3s cubic-bezier(0.25, 0.1, 0.1, 1);
+        }
+
+        /* ─── APP CONTAINER ─── */
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            max-height: 844px;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-deep);
+            box-shadow: 0 0 120px rgba(10, 10, 30, 0.8);
+        }
+        @media (min-width:431px) {
+            .app-container {
+                border-radius: 28px;
+                box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6), 0 0 120px rgba(100, 80, 140, 0.15);
+            }
+        }
+        @media (max-width:430px) {
+            .app-container {
+                max-height: 100dvh;
+                border-radius: 0;
+            }
+        }
+
+        /* ─── STAR CANVAS ─── */
+        #starCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ─── SCREENS ─── */
+        .screens-wrapper {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--safe-top) var(--safe-side) var(--safe-bottom);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+            transform: translateY(18px);
+            will-change: opacity, transform;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        .screen.exit-up {
+            opacity: 0;
+            transform: translateY(-28px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .screen.exit-fade {
+            opacity: 0;
+            transform: translateY(0);
+            transition: opacity 0.7s ease;
+        }
+        .screen.enter-from-below {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.1, 1), transform 0.6s cubic-bezier(0.25, 0.1, 0.1, 1);
+        }
+        .screen.enter-from-below.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .screen-inner {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+            z-index: 3;
+            flex-shrink: 0;
+            padding: 10px 0;
+        }
+        .screen.scrollable {
+            justify-content: flex-start;
+            padding-top: calc(var(--safe-top) + 40px);
+            padding-bottom: calc(var(--safe-bottom) + 30px);
+        }
+        .screen.scrollable .screen-inner {
+            padding-bottom: 30px;
+        }
+
+        /* ─── TYPOGRAPHY ─── */
+        .label-sm {
+            font-family: var(--font-sans);
+            font-size: clamp(10px, 2.8vw, 11px);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent-rose-soft);
+            opacity: 0.85;
+            font-weight: 500;
+        }
+        .heading-xl {
+            font-family: var(--font-serif);
+            font-size: clamp(28px, 7.5vw, 34px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--text-warm);
+            text-shadow: 0 0 60px var(--glow-pink);
+        }
+        .heading-lg {
+            font-family: var(--font-serif);
+            font-size: clamp(23px, 6.2vw, 28px);
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.005em;
+            color: var(--text-warm);
+        }
+        .heading-md {
+            font-family: var(--font-serif);
+            font-size: clamp(19px, 5.2vw, 23px);
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--text-warm);
+        }
+        .body-text {
+            font-family: var(--font-sans);
+            font-size: clamp(14px, 3.8vw, 16px);
+            font-weight: 400;
+            line-height: 1.65;
+            color: var(--text-soft);
+            max-width: 320px;
+        }
+        .body-sm {
+            font-family: var(--font-sans);
+            font-size: clamp(12px, 3.3vw, 14px);
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+        .italic {
+            font-style: italic;
+        }
+
+        /* ─── BUTTONS ─── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: var(--btn-height);
+            min-width: 140px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: var(--font-sans);
+            font-size: clamp(14px, 3.8vw, 16px);
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #c97d8e 0%, #d4919e 30%, #c97d8e 70%, #b87080 100%);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(200, 120, 140, 0.35), 0 0 50px rgba(212, 145, 158, 0.25);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 16px rgba(200, 120, 140, 0.4), 0 0 30px rgba(212, 145, 158, 0.35);
+            background: linear-gradient(135deg, #b87080 0%, #c97d8e 30%, #b87080 70%, #a56270 100%);
+        }
+        .btn-ghost {
+            background: var(--card-glass);
+            color: var(--text-warm);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-ghost:active {
+            background: var(--card-glass-hover);
+            transform: scale(0.97);
+        }
+        .btn-large {
+            min-height: 58px;
+            padding: 16px 40px;
+            font-size: clamp(15px, 4vw, 17px);
+            letter-spacing: 0.02em;
+        }
+
+        /* ─── CARDS ─── */
+        .card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--card-radius);
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            text-align: left;
+            transition: all var(--transition-fast);
+        }
+        .card-glow {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 0 40px var(--glow-pink);
+        }
+        .glow-divider {
+            width: 60px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+            border-radius: 1px;
+            box-shadow: 0 0 12px var(--glow-pink);
+            margin: 6px 0;
+            flex-shrink: 0;
+        }
+
+        /* ─── BUBU & DUDU — now just a custom GIF placeholder ─── */
+        .gif-wrapper {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+        .gif-wrapper img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            opacity: 0;
+            transform: translateY(10px) scale(0.92);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: opacity, transform;
+            image-rendering: auto;
+            background: transparent;
+            object-fit: contain;
+        }
+        .gif-wrapper img.loaded {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .gif-wrapper img.gentle-float {
+            animation: gifFloat 3.4s ease-in-out infinite;
+        }
+        .gif-wrapper img.gentle-bounce {
+            animation: gifBounce 2.8s ease-in-out infinite;
+        }
+        .gif-wrapper img.subtle-breathe {
+            animation: gifBreathe 4s ease-in-out infinite;
+        }
+        @keyframes gifFloat {
+            0%,
+            100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes gifBounce {
+            0%,
+            100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-6px) scale(1.03); }
+            50% { transform: translateY(0) scale(1); }
+            70% { transform: translateY(-3px) scale(1.01); }
+        }
+        @keyframes gifBreathe {
+            0%,
+            100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .gif-small { width: clamp(60px, 16vw, 80px); }
+        .gif-medium { width: clamp(80px, 22vw, 110px); }
+        .gif-large { width: clamp(100px, 28vw, 140px); }
+        .gif-reaction { width: clamp(55px, 14vw, 70px); }
+        .gif-final { width: clamp(90px, 25vw, 130px); }
+        .gif-inline { display: inline-flex; vertical-align: middle; margin: 0 2px; }
+        .gif-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(212, 145, 158, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            animation: gifBreathe 3.5s ease-in-out infinite;
+            opacity: 0.7;
+        }
+        .gif-wrapper img.loaded + .gif-fallback,
+        .gif-wrapper .gif-fallback.hidden { display: none; }
+
+        /* ─── SCREEN 1 ─── */
+        .welcome-glow {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 145, 158, 0.18) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -55%);
+            pointer-events: none;
+            z-index: 0;
+            animation: glowPulse 3.5s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% { transform: translate(-50%, -55%) scale(1); opacity: 0.7; }
+            50% { transform: translate(-50%, -55%) scale(1.25); opacity: 1; }
+        }
+        .floating-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--accent-rose-soft);
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 6s ease-in-out infinite;
+            box-shadow: 0 0 6px var(--glow-pink);
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            15% { opacity: 0.9; }
+            50% { opacity: 0.5; }
+            85% { opacity: 0.1; }
+            100% { transform: translateY(-300px) translateX(30px) scale(0.4); opacity: 0; }
+        }
+
+        /* ─── REVEAL TEXT ─── */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── TIMELINE ─── */
+        .timeline-line {
+            position: absolute;
+            left: 22px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    var(--accent-rose) 5%,
+                    var(--accent-lavender) 30%,
+                    var(--accent-rose) 60%,
+                    var(--accent-lavender) 85%,
+                    transparent 100%);
+            box-shadow: 0 0 10px var(--glow-pink);
+            border-radius: 1px;
+        }
+        .timeline-card {
+            position: relative;
+            margin-left: 42px;
+            margin-bottom: 22px;
+            padding: 16px 18px;
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: all var(--transition-med);
+            opacity: 0;
+            transform: translateX(16px);
+            text-align: left;
+        }
+        .timeline-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 20px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-rose);
+            box-shadow: 0 0 14px var(--glow-pink-strong);
+            z-index: 2;
+        }
+        .timeline-card .card-date {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-rose-soft);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .timeline-card .card-title {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-warm);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .timeline-card .card-desc {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: var(--text-soft);
+            line-height: 1.55;
+        }
+        .timeline-photo-placeholder {
+            width: 100%;
+            height: 120px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(212, 145, 158, 0.15) 0%, rgba(184, 169, 212, 0.12) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .timeline-gif-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 6px 0 10px 42px;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all var(--transition-med);
+            z-index: 3;
+            position: relative;
+        }
+        .timeline-gif-separator.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ─── QUIZ ─── */
+        .quiz-option {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: var(--card-glass);
+            border: 1.5px solid var(--card-border);
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            color: var(--text-soft);
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .quiz-option:active {
+            background: var(--card-glass-hover);
+            transform: scale(0.98);
+        }
+        .quiz-option.selected {
+            border-color: var(--accent-rose);
+            background: rgba(212, 145, 158, 0.12);
+            color: var(--text-warm);
+            box-shadow: 0 0 24px var(--glow-pink);
+        }
+        .quiz-option .check-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--card-border);
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+        .quiz-option.selected .check-indicator {
+            border-color: var(--accent-rose);
+            background: var(--accent-rose);
+            color: #fff;
+        }
+        .quiz-feedback {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-style: italic;
+            color: var(--accent-rose-soft);
+            text-align: center;
+            padding: 10px 0;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all var(--transition-med);
+        }
+        .quiz-feedback.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── INTERACTIVE PARTICLES ─── */
+        .tap-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+            border-radius: 50%;
+            animation: particleBurst 1.4s ease-out forwards;
+        }
+        @keyframes particleBurst {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+        }
+        .tap-heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 11;
+            font-size: 20px;
+            animation: heartFloat 2.5s ease-out forwards;
+        }
+        @keyframes heartFloat {
+            0% { transform: translateY(0) scale(0.4); opacity: 1; }
+            60% { opacity: 0.7; }
+            100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
+        }
+        .bloom-flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 9;
+            font-size: 28px;
+            animation: bloomIn 2s ease-out forwards;
+            opacity: 0;
+            transform: scale(0);
+        }
+        @keyframes bloomIn {
+            0% { opacity: 0; transform: scale(0) rotate(-20deg); }
+            50% { opacity: 0.9; transform: scale(1.3) rotate(5deg); }
+            100% { opacity: 0.7; transform: scale(1) rotate(0deg); }
+        }
+        .dark-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(7, 7, 20, 0.85);
+            pointer-events: none;
+            z-index: 4;
+            transition: opacity 1.2s ease;
+        }
+        .dark-overlay.lifting { opacity: 0.35; }
+        .dark-overlay.gone { opacity: 0; }
+
+        /* ─── LETTER CARD ─── */
+        .letter-card {
+            background: rgba(255, 250, 245, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px 22px;
+            width: 100%;
+            max-width: 350px;
+            text-align: left;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(212, 145, 158, 0.08);
+            position: relative;
+            font-family: var(--font-serif);
+            font-size: clamp(14px, 3.7vw, 16px);
+            line-height: 1.8;
+            color: #e8e0d8;
+            letter-spacing: 0.01em;
+        }
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 0.5px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            pointer-events: none;
+        }
+        .letter-signature {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 20px;
+            color: var(--accent-rose-soft);
+            margin-top: 12px;
+            text-align: right;
+        }
+
+        /* ─── CONFETTI ─── */
+        .confetti-piece {
+            position: absolute;
+            pointer-events: none;
+            z-index: 20;
+            border-radius: 3px;
+            animation: confettiFall 3s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            70% { opacity: 0.6; }
+            100% { transform: translateY(500px) rotate(720deg) scale(0.3); opacity: 0; }
+        }
+        .final-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 145, 158, 0.25) 0%, rgba(184, 169, 212, 0.12) 40%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 3;
+            animation: glowPulse 2.5s ease-in-out infinite;
+        }
+
+        /* ─── UTILITIES ─── */
+        .text-center { text-align: center; }
+        .gap-sm { gap: 8px; }
+        .gap-md { gap: 14px; }
+        .gap-lg { gap: 22px; }
+        .mt-auto { margin-top: auto; }
+        .mb-sm { margin-bottom: 8px; }
+        .mb-md { margin-bottom: 16px; }
+        .w-full { width: 100%; }
+        .relative { position: relative; }
+        .flex-col { display: flex; flex-direction: column; align-items: center; }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <canvas id="starCanvas"></canvas>
+        <div class="screens-wrapper" id="screensWrapper">
+
+            <!-- ═══════════════ SCREEN 1: WELCOME ═══════════════ -->
+            <section class="screen active" id="screen1" data-screen="1">
+                <div class="welcome-glow"></div>
+                <div class="screen-inner" style="position:relative;z-index:5;">
+                    <span class="label-sm">FOR YOU</span>
+                    <h1 class="heading-xl" style="text-align:center;">My Bubu ❤️</h1>
+                    <p class="body-text" style="text-align:center;">Maine tumhare liye kuchh bnaya hai…</p>
+                    <!-- 🎬 CUSTOM GIF PLACEHOLDER — replace src with your own GIF -->
+                    <div class="gif-wrapper gif-medium" id="gif-welcome">
+                        <img class="gentle-float"
+                        data-gif-src="asset/screen1.gif"
+                        alt="Your GIF here"
+                        loading="lazy"
+                        style="width:100px;height:100px;object-fit:contain;"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <!-- <div class="gif-fallback" style="display:none;width:70px;height:70px;font-size:36px;">🐻❤️</div> -->
+                    </div>
+                    <p class="body-sm" style="text-align:center;max-width:260px;">Accha lgega to mele ko Puchhi dena dher sari</p>
+                    <div style="height:6px;"></div>
+                    <button class="btn btn-primary btn-large" id="btnScreen1" onclick="goToScreen(2)">
+                        Tap to begin ✨
+                    </button>
+                </div>
+                <div class="floating-particle" style="left:18%;top:55%;animation-delay:0s;"></div>
+                <div class="floating-particle" style="left:75%;top:48%;animation-delay:1.8s;width:2px;height:2px;"></div>
+                <div class="floating-particle" style="left:55%;top:62%;animation-delay:3.2s;width:3.5px;height:3.5px;"></div>
+                <div class="floating-particle" style="left:30%;top:42%;animation-delay:0.9s;width:2.5px;height:2.5px;"></div>
+            </section>
+
+            <!-- ═══════════════ SCREEN 2: MADE FOR YOU ═══════════════ -->
+            <section class="screen" id="screen2" data-screen="2">
+                <div class="screen-inner gap-lg">
+                    <span class="label-sm">A LITTLE SOMETHING</span>
+                    <h2 class="heading-lg reveal-text" id="s2-heading">This is for you.</h2>
+                    <!-- 🎬 CUSTOM GIF — gift/shy -->
+                    <div class="gif-wrapper gif-medium reveal-text" id="gif-gift" style="transition-delay:0.5s;">
+                        <img class="gentle-bounce"
+                        data-gif-src="asset/screen2.gif"
+                        alt="Your GIF here"
+                        loading="lazy"
+                        style="width:90px;height:90px;object-fit:contain;"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="gif-fallback" style="display:none;width:60px;height:60px;font-size:32px;">🎁❤️</div>
+                    </div>
+                    <div class="reveal-text" id="s2-text1" style="transition-delay:0.7s;">
+                        <p class="body-text"> Mai tumhare liye kuchh msg likh skta tha.<br>Mai koi graphic Design kr skta tha.<br>But somehow, that didn't feel enough.</p>
+                    </div>
+                    <div class="reveal-text" id="s2-text2" style="transition-delay:1.2s;">
+                        <p class="body-text">To maine tumhare liye internet ka hi ek kona le liya. ❤️</p>
+                    </div>
+                    <div class="glow-divider reveal-text" id="s2-divider" style="transition-delay:1.5s;"></div>
+                    <div style="height:4px;"></div>
+                    <button class="btn btn-primary reveal-text" id="s2-btn" style="transition-delay:1.8s;" onclick="goToScreen(3)">
+                        Continue →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ═══════════════ SCREEN 3: OUR STORY ═══════════════ -->
+            <section class="screen scrollable" id="screen3" data-screen="3">
+                <div class="screen-inner gap-md" style="position:relative;padding-left:0;align-items:flex-start;max-width:340px;">
+                    <span class="label-sm" style="text-align:center;width:100%;">OUR STORY</span>
+                    <h2 class="heading-lg" style="text-align:center;width:100%;">Our Story</h2>
+                    <p class="body-sm" style="text-align:center;width:100%;margin-bottom:10px;">A few moments I never want to forget.</p>
+                    <div class="timeline-line" style="left:8px;"></div>
+
+                    <!-- Memory 01 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">28 August 2025</div>
+                        <div class="card-title">The Beginning</div>
+                        <div class="card-desc">Iss din tumne mere ko phli baar puchhi diya tha mere pith pe ghuma aur mere ko kata bhi tha. Mere ko puchhi me to mja aya tha pr tum kati bahut jor se thi aise pura takat lga ke.</div>
+                        <!-- <div class="timeline-photo-placeholder">📷</div> -->
+                    </div>
+                    <!-- 🎬 custom GIF: meeting -->
+                    <div class="timeline-gif-separator" data-timeline-gif>
+                        <div class="gif-wrapper gif-reaction">
+                            <img class="gentle-float"
+                            data-gif-src="asset/screen3q1.gif"
+                            alt="Your GIF"
+                            loading="lazy"
+                            style="width:65px;height:65px;object-fit:contain;"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="gif-fallback" style="display:none;width:44px;height:44px;font-size:24px;">👋❤️</div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 02 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">That Memory</div>
+                        <div class="card-title">A Moment I'll Always Remember</div>
+                        <div class="card-desc">Mai vo chije nhi bhul skta jab tum mere haath pe bus me soti thi aur tumhara haath mere fusi ke aas paas hi rhta tha (maoke ki talash me tum suru se hi thi) . Pr sch bulu to mai koi time nhi bhul skta aur n bhulna chahta hu tbhi 
+                            aaj tk sbb smbhal ke rkha hu tumhara ya jo bhi tumse related hai yaha tk ki file ki photo bhi rkha hu jo tumne mere liye likhi thi school me.</div>
+                        <!-- <div class="timeline-photo-placeholder">📷</div> -->
+                    </div>
+
+                    <!-- Memory 03 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">That One Time 😂</div>
+                        <div class="card-title">We Still Laugh About It</div>
+                        <div class="card-desc">Vo din to yaad hi hoga jb mai aur tum apni havash puri kar rhe the 3 september 2025 ko aur tumne to apna kaam kar liya tha mai mere time me pkda gya tha , mere o iss baat ka nhi dar tha ki pkda gya pr gussa iss baat ka tha ki mai puchhi nhi le paaya.</div>
+                    </div>
+                    <!-- 🎬 custom GIF: laughing -->
+                    <div class="timeline-gif-separator" data-timeline-gif>
+                        <div class="gif-wrapper gif-reaction">
+                            <img class="gentle-bounce"
+                            data-gif-src="asset/screen3q3.gif"
+                            alt="Your GIF"
+                            loading="lazy"
+                            style="width:65px;height:65px;object-fit:contain;"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="gif-fallback" style="display:none;width:44px;height:44px;font-size:24px;">😂❤️</div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 04 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">My Favorite</div>
+                        <div class="card-title">When I Realized How Special You Are</div>
+                        <div class="card-desc">Mere ko aaj bhi vo yaad hai jb maine phli baar bubu pe gulugulu kiya tha tumhare liye vo ek normal chij ho skti hai pr mai uss time ek hi chij soch rha tha ki koi itna sbb hone ke baad bhi kaise bss meri khushi ke liye itna sbb kr skta hai mai abhi bhi sochta hu to hasta hu aur fir sochta hu 
+                            ldki to achhi pta liya (Bubu to achha hai soft soft aur mera pet bhi bhar jata hai).</div>
+                        <!-- <div class="timeline-photo-placeholder">📷</div> -->
+                    </div>
+                    <!-- 🎬 custom GIF: romantic hug -->
+                    <div class="timeline-gif-separator" data-timeline-gif>
+                        <div class="gif-wrapper gif-reaction">
+                            <img class="gentle-float"
+                            data-gif-src="asset/screen3q4.gif"
+                            alt="Your GIF"
+                            loading="lazy"
+                            style="width:65px;height:65px;object-fit:contain;"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="gif-fallback" style="display:none;width:44px;height:44px;font-size:24px;">🫂❤️</div>
+                        </div>
+                    </div>
+
+
+                    <!-- Memory 05 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">Sorry Things</div>
+                        <div class="card-title">Vo chije jinke liye mai sorry hu.</div>
+                        <div class="card-desc">Bubu i know mai tumko time nhi de pata tumko mere se baat krne ka man hota hai pr mai nhi aata ya aa pata mere ko iss chij ka bahut bura bhii lgta hai ki ek gf hai 
+                            meri aur itna smjhne vali mujhe pr mai usko time nhi deta mai pura try krta hu ki mai karu baat du tumko time pr mai kuch din me vhi fir se krne lgta hu , jiske liye mai hamesha sorry hu aur next tum jb ye letter pdhna tb se 
+                            mai hamesha try karunga ki tumko time du pyr karu aur jaise tum rhna chahti ho vaise rkhu. mai n tumko kabhi btata nhi pr mai bhi tumse har time baat krna chahta hu jb free rhu tb pr aisa ho nhi pata 
+                            kai din se tumse shi se baat nhi hui hai shi mai bhi chahta hu ki tumse baat ho. 
+                        </div>
+                        <!-- <div class="timeline-photo-placeholder">📷</div> -->
+                    </div>
+
+                    <!-- Memory 06 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">Unknown Things</div>
+                        <div class="card-title">Things that u Don't Know.</div>
+                        <div class="card-desc">Bubu sch bolu to mai bikul nhi chahta tha ki tum mere se dur jao maine kabhi kaha nhi pr aisa hi tha mai hamesha tumhare sath rhna chahta tha aur ek baat bolu jb tk tum thi
+                            vanarasi me tb tk bhale ham n mile pr mera vha ane ka man krta tha pr ab n mera vha ane ka bhi man nhi krta mai bss abb jaunga ya jaa rha rahunga to clg hai isliye mere vha ane ka bilkul man nhi hai 
+                            nhi to mai ghr pe jhoot bol ke kitni baar gya hota . I Love U Bubu So Much. 
+                        </div>
+                        <!-- <div class="timeline-photo-placeholder">📷</div> -->
+                    </div>
+
+                    <!-- Memory 05 -->
+                    <div class="timeline-card" data-timeline-card>
+                        <div class="timeline-dot"></div>
+                        <div class="card-date">Right Now</div>
+                        <div class="card-title">Still My Favorite Person</div>
+                        <div class="card-desc">Tum jb se meri dost bani tb se aaj tk tum hi meri favorite person rhi hu chahe tum meli dost rhi ho ya bubu chhoti si babu jaise .</div>
+                    </div>
+
+                    <button class="btn btn-primary" style="margin-top:8px;align-self:center;" onclick="goToScreen(4)">
+                        Continue →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ═══════════════ SCREEN 4: LOVE QUIZ ═══════════════ -->
+            <section class="screen" id="screen4" data-screen="4">
+                <div class="screen-inner gap-md" style="max-width:340px;">
+                    <span class="label-sm">LOVE QUIZ</span>
+                    <h2 class="heading-md">Okay… let's see how well you know me 👀</h2>
+                    <!-- 🎬 custom GIF: curious -->
+                    <div class="gif-wrapper gif-reaction" id="gif-quiz">
+                        <img class="gentle-bounce loaded"
+                        data-gif-src="asset/screen4.gif"
+                        alt="Your GIF"
+                        loading="lazy"
+                        style="width:60px;height:60px;object-fit:contain;"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="gif-fallback" style="display:none;width:44px;height:44px;font-size:24px;">🤔❤️</div>
+                    </div>
+                    <p class="body-sm" id="quizProgress">Question 1 of 4</p>
+                    <div class="card card-glow w-full" id="quizCard" style="text-align:center;">
+                        <p class="body-text" id="quizQuestion" style="font-weight:500;color:var(--text-warm);">What do you think I love most about you?</p>
+                        <div class="flex-col gap-sm w-full" id="quizOptions" style="margin-top:12px;"></div>
+                        <div class="quiz-feedback" id="quizFeedback"></div>
+                    </div>
+                    <button class="btn btn-primary" id="quizNextBtn" style="display:none;" onclick="nextQuizQuestion()">Next →</button>
+                </div>
+            </section>
+
+            <!-- ═══════════════ SCREEN 5: INTERACTIVE SURPRISE ═══════════════ -->
+            <section class="screen" id="screen5" data-screen="5" style="overflow:hidden;">
+                <div class="dark-overlay" id="darkOverlay"></div>
+                <div class="screen-inner gap-md" style="position:relative;z-index:6;pointer-events:none;">
+                    <p class="body-text" id="s5-initial-text" style="color:var(--text-warm);font-weight:500;">Something is waiting for you…</p>
+                    <p class="body-sm" id="s5-tap-text" style="color:var(--accent-rose-soft);">Tap anywhere ✨</p>
+                    <!-- 🎬 custom GIF: appears gradually -->
+                    <div class="gif-wrapper gif-medium" id="gif-surprise" style="opacity:0;transition:opacity 0.9s ease;">
+                        <img class="gentle-float"
+                        data-gif-src="asset/screen5.gif"
+                        alt="Your GIF"
+                        loading="lazy"
+                        style="width:90px;height:90px;object-fit:contain;"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="gif-fallback" style="display:none;width:56px;height:56px;font-size:28px;">✨❤️</div>
+                    </div>
+                    <div id="s5-reveal-message" style="opacity:0;transition:opacity 1.2s ease;text-align:center;">
+                        <h2 class="heading-lg" style="text-shadow:0 0 40px var(--glow-pink);">You make my world a little more beautiful.</h2>
+                        <!-- 🎬 custom GIF: final hug -->
+                        <div class="gif-wrapper gif-medium" id="gif-surprise-final" style="margin-top:10px;opacity:0;transition:opacity 1s ease 0.5s;">
+                            <img class="gentle-bounce"
+                            data-gif-src="asset/screen5p2.gif"
+                            alt="Your GIF"
+                            loading="lazy"
+                            style="width:100px;height:100px;object-fit:contain;"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="gif-fallback" style="display:none;width:56px;height:56px;font-size:28px;">🫂💕</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="s5-continue-btn" style="display:none;pointer-events:auto;" onclick="goToScreen(6)">Continue →</button>
+                </div>
+            </section>
+
+            <!-- ═══════════════ SCREEN 6: LOVE LETTER ═══════════════ -->
+            <section class="screen" id="screen6" data-screen="6">
+                <div class="screen-inner gap-md">
+                    <span class="label-sm">A LETTER FOR YOU</span>
+                    <h2 class="heading-md">To the girl who means so much to me…</h2>
+                    <div class="letter-card">
+                        <p>Bubu tum mere liye one of the most important person ho life ki.</p>
+                        <p>Jab bhi koi prblm ati hai mai tumhare pass ana chahta hu.</p>
+                        <p>Aur mujhe n tumhare sath haath pkd ke ghumna bahut achha lgta hai.</p>
+                        <p>Thank you for being you. Mai chahta hu ki mai auu auer ham tum ek sath ghuma jaye kahi bina dar ke sath me rha jaye ek din aur mai tumko apni car me baitha ke ghumau.</p>
+                        <p>And if I had to choose again, I'd still choose you.</p>
+                        <p class="letter-signature">Always ❤️</p>
+                    </div>
+                    <!-- 🎬 custom GIF: affectionate -->
+                    <div class="gif-wrapper gif-small" id="gif-letter" style="margin-top:4px;">
+                        <img class="gentle-float"
+                        data-gif-src="asset/scren6.gif"
+                        alt="Your GIF"
+                        loading="lazy"
+                        style="width:70px;height:70px;object-fit:contain;"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="gif-fallback" style="display:none;width:44px;height:44px;font-size:22px;">💖❤️</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="goToScreen(7)">One last thing…</button>
+                </div>
+            </section>
+
+            <!-- ═══════════════ SCREEN 7: FINAL SURPRISE ═══════════════ -->
+            <section class="screen" id="screen7" data-screen="7" style="overflow:hidden;">
+                <div class="final-glow" id="finalGlow" style="opacity:0;transition:opacity 1.5s ease;"></div>
+                <div class="screen-inner gap-md" style="position:relative;z-index:5;">
+                    <p class="body-sm" id="s7-wait" style="color:var(--accent-rose-soft);">Wait…</p>
+                    <p class="body-text" id="s7-tease" style="color:var(--text-warm);">There's one more thing.</p>
+                    <!-- 🎬 custom GIF: playful -->
+                    <div class="gif-wrapper gif-small" id="gif-pre-reveal">
+                        <img class="gentle-bounce"
+                        data-gif-src="asset/screen7.gif"
+                        alt="Your GIF"
+                        loading="lazy"
+                        style="width:70px;height:70px;object-fit:contain;"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="gif-fallback" style="display:none;width:44px;height:44px;font-size:22px;">🎁❤️</div>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="btnOpenGift" onclick="revealFinal()">
+                        Open it 🎁
+                    </button>
+                    <div id="s7-reveal" style="opacity:0;transition:opacity 1s ease;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
+                        <h1 class="heading-xl" style="text-shadow:0 0 50px var(--glow-pink-strong);">❤️ I Love U, Pranjali ❤️</h1>
+                        <!-- 🎬 custom GIF: romantic final (kiss/cuddle) -->
+                        <div class="gif-wrapper gif-large" id="gif-final-romantic" style="margin:4px 0;">
+                            <img class="gentle-float"
+                            data-gif-src="asset/screen.gif"
+                            alt="Your GIF"
+                            loading="lazy"
+                            style="width:120px;height:120px;object-fit:contain;"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="gif-fallback" style="display:none;width:64px;height:64px;font-size:32px;">🐻❤️🐻</div>
+                        </div>
+                        <p class="body-text" style="color:var(--text-soft);">And yes…</p>
+                        <p class="body-sm" style="color:var(--accent-rose-soft);font-style:italic;">You made me code an entire website just to tell you that.</p>
+                        <p class="body-text" style="color:var(--text-warm);">Pr mai ye fir se kar skta hu baar bar jb tumhara man kare tb tb.</p>
+                        <p class="body-sm" style="color:var(--text-muted);margin-top:4px;">Thank you for being part of my story of my life.</p>
+                        <button class="btn btn-ghost" style="margin-top:8px;" onclick="restartAll()">Start again ❤️</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ───────────────────────────────────────────────
+            // 🎬 CUSTOM GIF LOADER — replace data-gif-src with your own URLs
+            // ───────────────────────────────────────────────
+            function loadGifsForScreen(screenNum) {
+                const screen = document.getElementById('screen' + screenNum);
+                if (!screen) return;
+                const imgs = screen.querySelectorAll('.gif-wrapper img[data-gif-src]');
+                imgs.forEach(img => {
+                    const src = img.getAttribute('data-gif-src');
+                    if (!src || src.length < 3) {
+                        // no valid src → show fallback
+                        img.style.display = 'none';
+                        const fb = img.nextElementSibling;
+                        if (fb && fb.classList.contains('gif-fallback')) {
+                            fb.style.display = 'flex';
+                            fb.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                    // avoid reloading if already loaded
+                    if (img.src && img.src.includes(src)) {
+                        img.classList.add('loaded');
+                        return;
+                    }
+                    img.src = src;
+                    img.onload = () => {
+                        img.classList.add('loaded');
+                        const fb = img.nextElementSibling;
+                        if (fb && fb.classList.contains('gif-fallback')) {
+                            fb.classList.add('hidden');
+                            fb.style.display = 'none';
+                        }
+                    };
+                    img.onerror = () => {
+                        img.style.display = 'none';
+                        const fb = img.nextElementSibling;
+                        if (fb && fb.classList.contains('gif-fallback')) {
+                            fb.style.display = 'flex';
+                            fb.classList.remove('hidden');
+                        }
+                    };
+                });
+                // also load timeline separator GIFs
+                const seps = screen.querySelectorAll('.timeline-gif-separator .gif-wrapper img[data-gif-src]');
+                seps.forEach(img => {
+                    const src = img.getAttribute('data-gif-src');
+                    if (!src || src.length < 3) {
+                        img.style.display = 'none';
+                        const fb = img.nextElementSibling;
+                        if (fb && fb.classList.contains('gif-fallback')) {
+                            fb.style.display = 'flex';
+                            fb.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                    if (img.src && img.src.includes(src)) {
+                        img.classList.add('loaded');
+                        return;
+                    }
+                    img.src = src;
+                    img.onload = () => {
+                        img.classList.add('loaded');
+                        const fb = img.nextElementSibling;
+                        if (fb && fb.classList.contains('gif-fallback')) {
+                            fb.classList.add('hidden');
+                            fb.style.display = 'none';
+                        }
+                    };
+                    img.onerror = () => {
+                        img.style.display = 'none';
+                        const fb = img.nextElementSibling;
+                        if (fb && fb.classList.contains('gif-fallback')) {
+                            fb.style.display = 'flex';
+                            fb.classList.remove('hidden');
+                        }
+                    };
+                });
+            }
+
+            function loadAllGifsForScreen(screenNum) {
+                loadGifsForScreen(screenNum);
+            }
+
+            // ─── update quiz reaction GIF ───
+            function updateQuizReaction(type) {
+                const wrapper = document.getElementById('gif-quiz');
+                if (!wrapper) return;
+                const img = wrapper.querySelector('img');
+                const fb = wrapper.querySelector('.gif-fallback');
+                if (!img) return;
+                // We keep the same data-gif-src — just reload or show fallback
+                const src = img.getAttribute('data-gif-src');
+                if (!src || src.length < 3) {
+                    img.style.display = 'none';
+                    if (fb) { fb.style.display = 'flex';
+                        fb.classList.remove('hidden');
+                        fb.textContent = type === 'happy' ? '🥰❤️' : '🤔❤️'; }
+                    return;
+                }
+                img.src = src;
+                img.onload = () => {
+                    img.classList.add('loaded');
+                    if (fb) { fb.classList.add('hidden');
+                        fb.style.display = 'none'; }
+                };
+                img.onerror = () => {
+                    img.style.display = 'none';
+                    if (fb) { fb.style.display = 'flex';
+                        fb.classList.remove('hidden');
+                        fb.textContent = type === 'happy' ? '🥰❤️' : '🤔❤️'; }
+                };
+            }
+
+            // ───────────────────────────────────────────────
+            // STARS
+            // ───────────────────────────────────────────────
+            const appContainer = document.getElementById('appContainer');
+            const starCanvas = document.getElementById('starCanvas');
+            const ctx = starCanvas.getContext('2d');
+            let starsArray = [];
+            let animationId;
+
+            function resizeCanvas() {
+                const rect = appContainer.getBoundingClientRect();
+                starCanvas.width = rect.width * (window.devicePixelRatio || 1);
+                starCanvas.height = rect.height * (window.devicePixelRatio || 1);
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+                starCanvas.style.width = rect.width + 'px';
+                starCanvas.style.height = rect.height + 'px';
+            }
+
+            function createStars() {
+                const w = appContainer.getBoundingClientRect().width;
+                const h = appContainer.getBoundingClientRect().height;
+                const count = Math.floor((w * h) / 2800);
+                starsArray = [];
+                for (let i = 0; i < count; i++) {
+                    starsArray.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: Math.random() * 1.6 + 0.3,
+                        baseOpacity: Math.random() * 0.55 + 0.2,
+                        twinkleSpeed: Math.random() * 0.015 + 0.004,
+                        twinkleOffset: Math.random() * Math.PI * 2,
+                        hue: Math.random() < 0.2 ? 210 : (Math.random() < 0.15 ? 330 : 240),
+                    });
+                }
+            }
+
+            function drawStars(timestamp) {
+                const w = appContainer.getBoundingClientRect().width;
+                const h = appContainer.getBoundingClientRect().height;
+                ctx.clearRect(0, 0, w, h);
+                for (const star of starsArray) {
+                    const twinkle = Math.sin(timestamp * star.twinkleSpeed + star.twinkleOffset);
+                    const opacity = star.baseOpacity + twinkle * 0.3;
+                    const clamped = Math.max(0.08, Math.min(0.85, opacity));
+                    let color;
+                    if (star.hue === 210) color = `rgba(180,190,220,${clamped})`;
+                    else if (star.hue === 330) color = `rgba(220,170,185,${clamped})`;
+                    else color = `rgba(200,195,225,${clamped})`;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                    if (star.r > 1.1 && clamped > 0.5) {
+                        ctx.beginPath();
+                        ctx.arc(star.x, star.y, star.r * 2.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255,255,255,${clamped * 0.08})`;
+                        ctx.fill();
+                    }
+                }
+            }
+
+            function animateStars(timestamp) {
+                drawStars(timestamp);
+                animationId = requestAnimationFrame(animateStars);
+            }
+
+            // ───────────────────────────────────────────────
+            // SCREEN NAVIGATION
+            // ───────────────────────────────────────────────
+            let currentScreen = 1;
+            let isTransitioning = false;
+
+            function goToScreen(target) {
+                if (isTransitioning || target === currentScreen) return;
+                if (target < 1 || target > 7) return;
+                isTransitioning = true;
+                const currentEl = document.getElementById('screen' + currentScreen);
+                const targetEl = document.getElementById('screen' + target);
+                const all = document.querySelectorAll('.screen');
+
+                all.forEach(s => s.classList.remove('exit-up', 'exit-fade', 'enter-from-below'));
+
+                let exitClass = 'exit-fade';
+                let enterClass = '';
+                if (currentScreen === 1 && target === 2) exitClass = 'exit-up';
+                if (currentScreen === 5 && target === 6) exitClass = 'exit-fade';
+                if (target === 3 || target === 5 || target === 7) enterClass = 'enter-from-below';
+
+                currentEl.classList.add(exitClass);
+                currentEl.classList.remove('active');
+
+                if (enterClass) targetEl.classList.add(enterClass);
+                targetEl.classList.add('active');
+                if (enterClass) { void targetEl.offsetWidth;
+                    targetEl.classList.add('active'); }
+
+                // load GIFs for new screen
+                setTimeout(() => loadAllGifsForScreen(target), 100);
+
+                // screen-specific setups
+                if (target === 2) { resetScreen2Reveals();
+                    setTimeout(triggerScreen2Reveals, 200); }
+                if (target === 3) { targetEl.scrollTop = 0;
+                    setTimeout(() => { observeTimelineCards();
+                        observeTimelineGifs(); }, 400); }
+                if (target === 5) resetScreen5();
+                if (target === 7) resetScreen7();
+                if (target === 4) resetQuiz();
+
+                currentScreen = target;
+                setTimeout(() => {
+                    isTransitioning = false;
+                    all.forEach(s => s.classList.remove('exit-up', 'exit-fade', 'enter-from-below'));
+                }, 750);
+            }
+
+            // ─── screen 2 reveals ───
+            function resetScreen2Reveals() {
+                document.querySelectorAll('#screen2 .reveal-text').forEach(el => el.classList.remove('visible'));
+            }
+
+            function triggerScreen2Reveals() {
+                const reveals = document.querySelectorAll('#screen2 .reveal-text');
+                reveals.forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 350));
+            }
+
+            // ─── screen 3 timeline ───
+            let timelineObserver = null;
+            let timelineGifObserver = null;
+
+            function observeTimelineCards() {
+                if (timelineObserver) timelineObserver.disconnect();
+                const screen3 = document.getElementById('screen3');
+                const cards = screen3.querySelectorAll('[data-timeline-card]');
+                timelineObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+                }, { threshold: 0.25, root: screen3 });
+                cards.forEach(c => timelineObserver.observe(c));
+            }
+
+            function observeTimelineGifs() {
+                if (timelineGifObserver) timelineGifObserver.disconnect();
+                const screen3 = document.getElementById('screen3');
+                const seps = screen3.querySelectorAll('[data-timeline-gif]');
+                timelineGifObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('visible');
+                            const img = e.target.querySelector('.gif-wrapper img[data-gif-src]');
+                            if (img) {
+                                const src = img.getAttribute('data-gif-src');
+                                if (src && src.length > 3 && !img.src.includes(src)) {
+                                    img.src = src;
+                                    img.onload = () => img.classList.add('loaded');
+                                    img.onerror = () => {
+                                        img.style.display = 'none';
+                                        const fb = img.nextElementSibling;
+                                        if (fb && fb.classList.contains('gif-fallback')) fb.style.display =
+                                        'flex';
+                                    };
+                                } else if (!src || src.length < 3) {
+                                    img.style.display = 'none';
+                                    const fb = img.nextElementSibling;
+                                    if (fb && fb.classList.contains('gif-fallback')) fb.style.display = 'flex';
+                                }
+                            }
+                        }
+                    });
+                }, { threshold: 0.3, root: screen3 });
+                seps.forEach(s => timelineGifObserver.observe(s));
+            }
+
+            // ─── screen 4 quiz ───
+            let quizQuestionIndex = 0;
+            const quizData = [
+                { question: 'What do you think I love most about you?', options: ['Your Bubu 😊', 'Your Bum ❤️',
+                        'Your Personallity 👀', 'Everything about you 🫶'
+                    ], feedback: 'Obviously the correct answer was everything. 😌❤️' },
+                { question: 'What\'s my favorite thing to do with you?', options: [' Ghumna pure din.',
+                        'Just talk for hours 💬', ' Gulugulu krna pure din aur rat', 'All of the above ✨'
+                    ], feedback: 'Every single moment with you is my favorite. 🫶' },
+                { question: 'When did I first realize You Are Mine?', options: ['The first time we met 👋',
+                        'Our first real conversation 💭', 'A random Tuesday 🌤️',
+                        'I can\'t pinpoint it — it was gradual ❤️'
+                    ], feedback: 'It snuck up on me. And then one day I just knew. 💕' },
+                { question: 'What do I look forward to most?', options: ['Weekends with you 🌅',
+                        'Your texts in the morning 📱', 'Our Bubu And baby relation. 🌟', 'Every single day with you 💖'
+                    ], feedback: 'Every day. That\'s the honest answer. 😊❤️' },
+            ];
+
+            function resetQuiz() {
+                quizQuestionIndex = 0;
+                renderQuizQuestion();
+                document.getElementById('quizNextBtn').style.display = 'none';
+                document.getElementById('quizFeedback').classList.remove('show');
+                document.getElementById('quizFeedback').textContent = '';
+                document.getElementById('quizProgress').textContent = 'Question 1 of 4';
+                updateQuizReaction('curious');
+            }
+
+            function renderQuizQuestion() {
+                const q = quizData[quizQuestionIndex];
+                document.getElementById('quizQuestion').textContent = q.question;
+                document.getElementById('quizProgress').textContent = `Question ${quizQuestionIndex + 1} of ${quizData.length}`;
+                const container = document.getElementById('quizOptions');
+                container.innerHTML = '';
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option';
+                    btn.innerHTML =
+                        `<span class="check-indicator">✓</span><span>${opt}</span>`;
+                    btn.addEventListener('click', () => selectQuizOption(btn));
+                    container.appendChild(btn);
+                });
+                document.getElementById('quizFeedback').classList.remove('show');
+                document.getElementById('quizFeedback').textContent = '';
+                document.getElementById('quizNextBtn').style.display = 'none';
+                updateQuizReaction('curious');
+            }
+
+            function selectQuizOption(selectedBtn) {
+                const all = document.querySelectorAll('#quizOptions .quiz-option');
+                if (all[0].classList.contains('selected') && document.getElementById('quizNextBtn').style.display !== 'none')
+                    return;
+                all.forEach(b => b.classList.remove('selected'));
+                selectedBtn.classList.add('selected');
+                const fb = document.getElementById('quizFeedback');
+                fb.textContent = quizData[quizQuestionIndex].feedback;
+                setTimeout(() => fb.classList.add('show'), 150);
+                document.getElementById('quizNextBtn').style.display = 'inline-flex';
+                updateQuizReaction('happy');
+            }
+
+            function nextQuizQuestion() {
+                quizQuestionIndex++;
+                if (quizQuestionIndex >= quizData.length) {
+                    goToScreen(5);
+                } else {
+                    renderQuizQuestion();
+                }
+            }
+
+            // ─── screen 5 interactive ───
+            let tapCount = 0;
+            let s5Revealed = false;
+            const TAP_THRESHOLD = 14;
+
+            function resetScreen5() {
+                tapCount = 0;
+                s5Revealed = false;
+                const overlay = document.getElementById('darkOverlay');
+                overlay.classList.remove('lifting', 'gone');
+                overlay.style.opacity = '';
+                document.getElementById('s5-initial-text').style.opacity = '1';
+                document.getElementById('s5-tap-text').style.opacity = '1';
+                document.getElementById('s5-reveal-message').style.opacity = '0';
+                document.getElementById('s5-continue-btn').style.display = 'none';
+                document.getElementById('gif-surprise').style.opacity = '0';
+                const bdFinal = document.getElementById('gif-surprise-final');
+                if (bdFinal) bdFinal.style.opacity = '0';
+                document.querySelectorAll('.tap-particle,.tap-heart,.bloom-flower').forEach(el => el.remove());
+            }
+
+            function handleScreen5Tap(e) {
+                if (currentScreen !== 5 || s5Revealed) return;
+                const screen5 = document.getElementById('screen5');
+                const rect = screen5.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                tapCount++;
+                spawnTapParticles(x, y, screen5);
+                if (tapCount % 3 === 0) spawnTapHeart(x, y, screen5);
+                if (tapCount >= 8 && tapCount % 4 === 0) spawnBloomFlower(x, y, screen5);
+                const gifSurprise = document.getElementById('gif-surprise');
+                if (tapCount >= 6 && gifSurprise) {
+                    gifSurprise.style.opacity = Math.min(1, (tapCount - 6) / 8);
+                }
+                const overlay = document.getElementById('darkOverlay');
+                const progress = Math.min(tapCount / TAP_THRESHOLD, 1);
+                if (progress > 0.2 && !overlay.classList.contains('lifting')) overlay.classList.add('lifting');
+                if (progress > 0.7) overlay.classList.add('gone');
+                overlay.style.opacity = Math.max(0, 0.85 - progress * 0.85);
+                if (tapCount >= TAP_THRESHOLD && !s5Revealed) {
+                    s5Revealed = true;
+                    document.getElementById('s5-initial-text').style.opacity = '0';
+                    document.getElementById('s5-tap-text').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('s5-reveal-message').style.opacity = '1';
+                        document.getElementById('s5-continue-btn').style.display = 'inline-flex';
+                        const bdFinal = document.getElementById('gif-surprise-final');
+                        if (bdFinal) bdFinal.style.opacity = '1';
+                        for (let i = 0; i < 5; i++) {
+                            setTimeout(() => {
+                                const rx = Math.random() * rect.width * 0.8 + rect.width * 0.1;
+                                const ry = Math.random() * rect.height * 0.6 + rect.height * 0.15;
+                                spawnBloomFlower(rx, ry, screen5);
+                            }, i * 300);
+                        }
+                    }, 400);
+                }
+            }
+
+            function spawnTapParticles(x, y, container) {
+                const colors = ['#e8b4bf', '#f5f0eb', '#cfc4e8', '#d4919e', '#fce4ec', '#fff'];
+                const count = 10 + Math.floor(Math.random() * 8);
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'tap-particle';
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+                    const dist = 30 + Math.random() * 70;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist;
+                    p.style.cssText =
+                        `left:${x}px;top:${y}px;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;background:${colors[Math.floor(Math.random()*colors.length)]};--dx:${dx}px;--dy:${dy}px;box-shadow:0 0 ${4+Math.random()*8}px ${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1+Math.random()*1.6}s;`;
+                    container.appendChild(p);
+                    setTimeout(() => p.remove(), 1800);
+                }
+            }
+
+            function spawnTapHeart(x, y, container) {
+                const h = document.createElement('div');
+                h.className = 'tap-heart';
+                h.style.cssText =
+                    `left:${x-10}px;top:${y-10}px;font-size:${16+Math.random()*20}px;animation-duration:${2+Math.random()*2}s;`;
+                h.textContent = ['❤️', '💕', '✨', '💖'][Math.floor(Math.random() * 4)];
+                container.appendChild(h);
+                setTimeout(() => h.remove(), 3000);
+            }
+
+            function spawnBloomFlower(x, y, container) {
+                const f = document.createElement('div');
+                f.className = 'bloom-flower';
+                f.style.cssText =
+                    `left:${x-14}px;top:${y-14}px;font-size:${22+Math.random()*22}px;animation-delay:${Math.random()*0.4}s;`;
+                f.textContent = ['🌸', '🌷', '💐', '🌺', '✨'][Math.floor(Math.random() * 5)];
+                container.appendChild(f);
+                setTimeout(() => { f.style.transition = 'opacity 3s ease';
+                    f.style.opacity = '0.4'; }, 2500);
+            }
+
+            document.getElementById('screen5').addEventListener('click', handleScreen5Tap);
+            document.getElementById('screen5').addEventListener('touchstart', () => {}, { passive: true });
+
+            // ─── screen 7 final ───
+            function resetScreen7() {
+                document.getElementById('s7-wait').style.opacity = '1';
+                document.getElementById('s7-tease').style.opacity = '1';
+                document.getElementById('btnOpenGift').style.display = 'inline-flex';
+                document.getElementById('s7-reveal').style.opacity = '0';
+                document.getElementById('finalGlow').style.opacity = '0';
+                document.getElementById('gif-pre-reveal').style.opacity = '1';
+                document.querySelectorAll('.confetti-piece').forEach(el => el.remove());
+            }
+
+            function revealFinal() {
+                document.getElementById('s7-wait').style.opacity = '0';
+                document.getElementById('s7-tease').style.opacity = '0';
+                document.getElementById('btnOpenGift').style.display = 'none';
+                document.getElementById('gif-pre-reveal').style.opacity = '0';
+                document.getElementById('finalGlow').style.opacity = '1';
+                setTimeout(() => {
+                    document.getElementById('s7-reveal').style.opacity = '1';
+                    spawnConfetti();
+                    const finalImg = document.querySelector('#gif-final-romantic img');
+                    if (finalImg) {
+                        const src = finalImg.getAttribute('data-gif-src');
+                        if (src && src.length > 3 && !finalImg.src.includes(src)) {
+                            finalImg.src = src;
+                            finalImg.onload = () => finalImg.classList.add('loaded');
+                            finalImg.onerror = () => {
+                                finalImg.style.display = 'none';
+                                const fb = finalImg.nextElementSibling;
+                                if (fb && fb.classList.contains('gif-fallback')) fb.style.display = 'flex';
+                            };
+                        }
+                    }
+                }, 500);
+            }
+
+            function spawnConfetti() {
+                const screen7 = document.getElementById('screen7');
+                const rect = screen7.getBoundingClientRect();
+                const colors = ['#e8b4bf', '#d4919e', '#f5f0eb', '#cfc4e8', '#fce4ec', '#ffd1dc', '#c9a9d9', '#f0c0c8', '#fff',
+                    '#e0c8d8'
+                ];
+                for (let i = 0; i < 80; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'confetti-piece';
+                    p.style.cssText =
+                        `left:${rect.width/2 + (Math.random()-0.5)*200}px;top:${rect.height/2-80 + (Math.random()-0.5)*100}px;width:${4+Math.random()*8}px;height:${3+Math.random()*10}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.8}s;animation-duration:${2.5+Math.random()*3}s;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+                    screen7.appendChild(p);
+                    setTimeout(() => p.remove(), 4000);
+                }
+            }
+
+            // ─── restart ───
+            function restartAll() {
+                resetScreen7();
+                resetScreen5();
+                resetQuiz();
+                resetScreen2Reveals();
+                document.querySelectorAll('.confetti-piece,.tap-particle,.tap-heart,.bloom-flower').forEach(el => el.remove());
+                const overlay = document.getElementById('darkOverlay');
+                overlay.classList.remove('lifting', 'gone');
+                overlay.style.opacity = '';
+                document.getElementById('s5-reveal-message').style.opacity = '0';
+                document.getElementById('s5-continue-btn').style.display = 'none';
+                document.getElementById('s5-initial-text').style.opacity = '1';
+                document.getElementById('s5-tap-text').style.opacity = '1';
+                document.getElementById('gif-surprise').style.opacity = '0';
+                const bdFinal = document.getElementById('gif-surprise-final');
+                if (bdFinal) bdFinal.style.opacity = '0';
+                tapCount = 0;
+                s5Revealed = false;
+                document.getElementById('finalGlow').style.opacity = '0';
+                document.getElementById('s7-reveal').style.opacity = '0';
+                document.getElementById('s7-wait').style.opacity = '1';
+                document.getElementById('s7-tease').style.opacity = '1';
+                document.getElementById('btnOpenGift').style.display = 'inline-flex';
+                document.getElementById('gif-pre-reveal').style.opacity = '1';
+                const allScreens = document.querySelectorAll('.screen');
+                const targetEl = document.getElementById('screen1');
+                allScreens.forEach(s => s.classList.remove('active', 'exit-up', 'exit-fade', 'enter-from-below'));
+                targetEl.classList.add('active');
+                currentScreen = 1;
+                isTransitioning = false;
+                const screen3 = document.getElementById('screen3');
+                if (screen3) screen3.scrollTop = 0;
+                updateQuizReaction('curious');
+                loadAllGifsForScreen(1);
+            }
+
+            // ───────────────────────────────────────────────
+            // INIT
+            // ───────────────────────────────────────────────
+            function init() {
+                resizeCanvas();
+                createStars();
+                animationId = requestAnimationFrame(animateStars);
+                document.getElementById('screen1').classList.add('active');
+                currentScreen = 1;
+                observeTimelineCards();
+                observeTimelineGifs();
+                renderQuizQuestion();
+                updateQuizReaction('curious');
+                loadAllGifsForScreen(1);
+                // expose to global
+                window.goToScreen = goToScreen;
+                window.nextQuizQuestion = nextQuizQuestion;
+                window.revealFinal = revealFinal;
+                window.restartAll = restartAll;
+            }
+
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => { resizeCanvas();
+                    createStars(); }, 300);
+            });
+            window.addEventListener('orientationchange', () => {
+                setTimeout(() => { resizeCanvas();
+                    createStars(); }, 500);
+            });
+            document.addEventListener('touchmove', function(e) {
+                const screen3 = document.getElementById('screen3');
+                if (currentScreen === 3 && screen3.contains(e.target)) return;
+                if (currentScreen !== 3) e.preventDefault();
+            }, { passive: false });
+
+            init();
+            console.log('❤️ For Her — ready for your custom GIFs!');
+            console.log('💡 Replace data-gif-src with your own GIF URLs.');
+        })();
+    </script>
+</body>
+</html>
